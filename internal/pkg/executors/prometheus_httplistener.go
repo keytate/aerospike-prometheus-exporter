@@ -153,7 +153,7 @@ func initExporterTLS() *tls.Config {
 	tlsConfig := &tls.Config{
 		Certificates:             serverPool,
 		MinVersion:               tls.VersionTLS12,
-		CurvePreferences:         []tls.CurveID{tls.CurveP521, tls.CurveP384, tls.CurveP256},
+		CurvePreferences:         []tls.CurveID{tls.SecP256r1MLKEM768, tls.CurveP521, tls.CurveP384, tls.CurveP256},
 		CipherSuites:             commons.GetConfiguredCipherSuiteIds(),
 		PreferServerCipherSuites: true, // nolint:staticcheck
 		InsecureSkipVerify:       false,
